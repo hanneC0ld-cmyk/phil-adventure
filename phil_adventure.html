@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Das Geheimnis von Phil & Lotte</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        .story-text {
+            color: #333;
+            font-size: 18px;
+            line-height: 1.6;
+            margin: 30px 0;
+            min-height: 120px;
+        }
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .emoji {
+            font-size: 60px;
+            margin: 20px 0;
+        }
+        .end-message {
+            background: #f0f4ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 3px solid #667eea;
+        }
+        .secret-message {
+            background: #ffe6f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 20px;
+            font-weight: bold;
+            color: #d946a6;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Das Geheimnis von Phil & Lotte 🐕</h1>
+        <div id="game"></div>
+    </div>
+
+    <script>
+        const game = {
+            scenes: {
+                start: {
+                    text: "Lisa! Lotte wedelt mit dem Schwanz und schaut dich an. Sie hat etwas in ihrem Maul - einen zerknitterten Zettel! Was machst du?",
+                    emoji: "🐕🔍",
+                    choices: [
+                        { text: "Den Zettel von Lotte nehmen", next: "zettel" },
+                        { text: "Erst Lotte fragen, was das ist", next: "lotte_fragen" }
+                    ]
+                },
+                lotte_fragen: {
+                    text: "Lotte wedelt noch mehr. Sie rennt zur Küche und kratzt an dem Schrank unter der Spüle. Eindeutig will sie dir etwas zeigen!",
+                    emoji: "🐕💨",
+                    choices: [
+                        { text: "In den Schrank schauen", next: "schrank" },
+                        { text: "Erst den Zettel schnappen", next: "zettel" }
+                    ]
+                },
+                zettel: {
+                    text: "Der Zettel ist schwer zu lesen... 'Der erste Hinweis: Wo wir Morgens unseren Kaffee trinken!' Lotte schaut dich erwartungsvoll an.",
+                    emoji: "☕🔍",
+                    choices: [
+                        { text: "Zur Küche rennen!", next: "kueche" },
+                        { text: "Erst den Schrank checken", next: "schrank" }
+                    ]
+                },
+                schrank: {
+                    text: "Im Schrank: Putzmittel, alte Dosen... WARTE! Ein weiterer Zettel! 'Hinweis 2: Mein liebster Ort mit dir ist...' Der Text ist abgerissen. Lotte schnuppert an dir.",
+                    emoji: "📝✨",
+                    choices: [
+                        { text: "Das Sofa! Dort wir beide Hennes und Lauren", next: "sofa" },
+                        { text: "Der Park mit Lotte!", next: "park" }
+                    ]
+                },
+                kueche: {
+                    text: "In der Küche angekommen... Auf der Kaffeemaschine klebt ein Smiley-Zettel: 'Lotte weiß wo der nächste Hinweis ist!' Sie springt und zeigt dir... das Sofa!",
+                    emoji: "☕😊",
+                    choices: [
+                        { text: "Zum Sofa gehen", next: "sofa" }
+                    ]
+                },
+                sofa: {
+                    text: "Ihr rennt zum Sofa. Unter einem Kissen findet ihr einen goldenen Umschlag! Lotte legt ihren Kopf darauf - als würde sie sagen: 'Das ist es!' Ihr öffnet ihn zitternd...",
+                    emoji: "💌✨",
+                    choices: [
+                        { text: "Den Umschlag öffnen", next: "geheimnis" }
+                    ]
+                },
+                park: {
+                    text: "Ihr geht in den Park. Lotte rennt zur Bank unter dem großen Baum - genau wo ihr immer sitzt! Dort findet ihr einen glitzernden Umschlag! Phil hat das geplant!",
+                    emoji: "🌳💕",
+                    choices: [
+                        { text: "Den Umschlag öffnen", next: "geheimnis" }
+                    ]
+                },
+                geheimnis: {
+                    text: "Drin sind drei Dinge: <br>1. Ein Foto von dir & Phil <br>2. Eine handgeschriebene Nachricht <br>3. Ein Gutschein für 'Eine gemeinsame Nacht mit Phil & Lotte'",
+                    emoji: "💌💕🐕",
+                    choices: [
+                        { text: "Die Nachricht lesen", next: "nachricht" }
+                    ]
+                },
+                nachricht: {
+                    text: "",
+                    emoji: "💌✨",
+                    special: true,
+                    message: "Liebste Lisa!\n\nDanke dass du mit mir und Lotte durchs Leben gehst.\nDu machst jeden Tag schöner - für immer Hennes und Lauren.\nLotte wusste die ganze Zeit bescheid 🐕\n\nIch liebe dich.\n\nDein Phil ❤️"
+                }
+            }
+        };
+
+        let currentScene = "start";
+
+        function render() {
+            const scene = game.scenes[currentScene];
+            const gameDiv = document.getElementById("game");
+            
+            if (scene.special && scene.message) {
+                gameDiv.innerHTML = `
+                    <div class="emoji">${scene.emoji}</div>
+                    <div class="end-message">
+                        <div class="secret-message">${scene.message}</div>
+                        <button onclick="location.reload()">Nochmal spielen 🔄</button>
+                    </div>
+                `;
+            } else {
+                let html = `<div class="emoji">${scene.emoji}</div>`;
+                html += `<div class="story-text">${scene.text}</div>`;
+                html += `<div class="choices">`;
+                
+                scene.choices.forEach(choice => {
+                    html += `<button onclick="choose('${choice.next}')\">${choice.text}</button>`;
+                });
+                
+                html += `</div>`;
+                gameDiv.innerHTML = html;
+            }
+        }
+
+        function choose(nextScene) {
+            currentScene = nextScene;
+            render();
+        }
+
+        render();
+    </script>
+</body>
+</html>
